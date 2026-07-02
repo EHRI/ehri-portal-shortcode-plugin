@@ -1,7 +1,10 @@
-EHRI Wordpress Plugin
-=====================
+[![Build Status](https://github.com/EHRI/ehri-portal-shortcode-plugin/workflows/CI/badge.svg)](https://github.com/EHRI/ehri-portal-shortcode-plugin/actions?query=workflow%3ACI)
 
-A simple demo plugin to interact with the EHRI portal's version 1 API.
+EHRI Portal Shortcode Plugin
+============================
+
+A simple plugin to interact with the EHRI portal's version 1 API, utilising the
+[ehri-web-components](https://github.com/EHRI/ehri-web-components) JS library.
 
 Embeds data from the EHRI portal into a blog post page using the `[ehri-item-data id="SOME-ITEM"]` shortcode.
 
@@ -26,4 +29,4 @@ This will result in the item metadata being rendered like so:
 
 The base URL of the EHRI API endpoint can be changed from the Wordpress settings menu, but defaults to:
 
-   https://portal.ehri-project.eu/api/v1/
+   https://portal.ehri-project.eu
