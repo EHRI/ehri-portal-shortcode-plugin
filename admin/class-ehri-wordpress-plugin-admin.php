@@ -29,7 +29,17 @@ class Ehri_Wordpress_Plugin_Admin {
     }
 
     public function sanitize_portal_base_url( $url ) {
-        return filter_var( $url, FILTER_VALIDATE_URL );
+        $url = trim( (string) $url );
+
+        if ( $url && filter_var( $url, FILTER_VALIDATE_URL ) && in_array( wp_parse_url( $url, PHP_URL_SCHEME ), array( 'http', 'https' ), true ) ) {
+            return $url;
+        }
+
+        if ( '' !== $url ) {
+            add_settings_error( 'ehri_portal_base_url', 'invalid_url', __( 'Portal Base URL must be a valid http(s) URL. Keeping the previous value.' ) );
+        }
+
+        return get_option( 'ehri_portal_base_url', EHRI_ITEM_DATA_DEFAULT_BASE_URL );
     }
 
     public function section_one_callback() {
@@ -49,6 +59,8 @@ class Ehri_Wordpress_Plugin_Admin {
         ?>
         <div class="wrap">
             <h2>EHRI Plugin Options</h2>
+
+            <?php settings_errors(); ?>
 
             <form action="options.php" method="POST">
                 <?php settings_fields( 'ehri-wordpress-plugin' ); ?>
