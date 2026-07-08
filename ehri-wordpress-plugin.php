@@ -81,5 +81,3 @@ function ehri_wordpress_shortcode_plugin_init() {
  * Initialise the plugin.
  */
 ehri_wordpress_shortcode_plugin_init();
-
-
