@@ -73,6 +73,9 @@
     #escapeHtml(str) {
       return String(str).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
     }
+    #encodeItemId(itemId) {
+      return String(itemId).split("/").map(encodeURIComponent).join("/");
+    }
     #sanitizeBaseUrl(value) {
       if (!value) {
         return EI_BASE_URL;
@@ -104,11 +107,11 @@
       let truncateTo = parseInt(this.getAttribute(EI_TRUNCATE_ATTR)) || EI_MAX_LENGTH;
       this.#abortController?.abort();
       if (itemId) {
-        const encodedItemId = encodeURIComponent(itemId);
+        const encodedItemId = this.#encodeItemId(itemId);
         const controller = new AbortController();
         this.#abortController = controller;
         fetch(`${baseUrl}/api/v1/${encodedItemId}`, { signal: controller.signal }).then((r) => r.json()).then((data) => {
-          let renderData = this.#getData(encodedItemId, baseUrl, data, truncateTo);
+          let renderData = this.#getData(baseUrl, data, truncateTo);
           let fragment = this.#buildFragment(renderData);
           this.shadowRoot.textContent = "";
           this.shadowRoot.appendChild(fragment);
@@ -212,7 +215,8 @@
       }
       return { type, url, name, otherNames, parents, paras, truncated, details, subItems };
     }
-    #getData(itemId, baseUrl, data, truncateTo) {
+    #getData(baseUrl, data, truncateTo) {
+      const itemId = this.#encodeItemId(data.data.id);
       const type = data.data.type;
       if (type === "Repository") {
         return this.#parseRepository(baseUrl, itemId, type, data, truncateTo);
