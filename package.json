@@ -1,0 +1,30 @@
+{
+  "name": "ehri-portal-shortcode-plugin",
+  "version": "1.0.0",
+  "description": "A small plugin that adds a shortcode for embedding information about archival institutions and descriptions from the EHRI Portal.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "build:js": "cp node_modules/@ehri/web-components/dist/ehri-web-components.js public/js/ehri-web-components.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EHRI/ehri-portal-shortcode-plugin.git"
+  },
+  "keywords": [
+    "WordPress",
+    "EHRI",
+    "Shortcode"
+  ],
+  "author": "",
+  "license": "EUPL-1.2",
+  "bugs": {
+    "url": "https://github.com/EHRI/ehri-portal-shortcode-plugin/issues"
+  },
+  "homepage": "https://github.com/EHRI/ehri-portal-shortcode-plugin#readme",
+  "dependencies": {
+    "@ehri/web-components": "^0.0.6"
+  }
+}

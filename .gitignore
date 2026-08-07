@@ -34,6 +34,7 @@ dwsync.xml
 # Composer
 composer.phar
 vendor
+.phpunit.result.cache
 
 # Folders to ignore
 .hg
@@ -42,3 +43,4 @@ vendor
 intermediate
 .idea
 cache
+node_modules
